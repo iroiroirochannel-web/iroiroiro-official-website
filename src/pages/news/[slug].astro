@@ -29,13 +29,15 @@ const paragraphs = article.body
       </div>
 
       <h1>{article.title}</h1>
-      <p class="article-description">{article.description || ""}</p>
+      {article.body && <p class="article-description">{article.description}</p>}
     </div>
 
     <div class="article-body">
       {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
     </div>
-
+{article.url && (
+  <p><a href={article.url} target="_blank" rel="noopener noreferrer">関連リンクを開く →</a></p>
+)}
     <div class="article-navigation">
       <a href="/news/">← お知らせ一覧へ戻る</a>
       <a href="/">TOPページへ戻る →</a>
