@@ -1060,12 +1060,15 @@ const videos = list
     align-self: center;
   }
 
-  .hero-visual img {
+   .hero-visual img {
     width: 100%;
     height: min(900px, calc(100vh - 152px));
     min-height: 600px;
     max-height: none;
     object-fit: contain;
+    object-position: center bottom;
+    transform: scale(1.15);          /* ここで大きさを調整 */
+    transform-origin: center bottom; /* 足元を基準に拡大 */
   }
 }
 /* ===== CONTACT ===== */
