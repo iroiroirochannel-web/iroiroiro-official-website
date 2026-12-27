@@ -4,21 +4,22 @@
     "date": "2026-12-27",
     "category": "ACTIVITY",
     "title": "公式サイトを開設しました！",
-    "description": "色々いろの公式サイトができました！",
+    "description": "色々いろの公式サイトができました！頑張って更新していきますので、ぜひチェックしてください！",
     "slug": "website-open"
   },
   {
-    "date": "2026-12-20",
+    "date": "2026-12-26",
     "category": "VIDEO",
     "title": "新しい動画を公開しました！",
-    "description": "YouTubeに新しい動画を投稿しました。",
-    "slug": "new-video"
+    "description": "YouTubeに新しい動画を投稿しました！給与明細について10分で解説しています！",
+    "slug": "new-video",
+    "url": "https://www.youtube.com/watch?v=sz1Em5Kthbk&t=15s"
   },
   {
     "date": "2026-10-01",
     "category": "OTHER",
     "title": "Vtuberスタイルにご掲載いただきました！",
-    "description": "10月号65ページ！",
+    "description": "10月号65ページにございます！Vを知るきっかけとなったHIMEHINA様とご一緒できて大変光栄でした！",
     "slug": "other"
   }
 ]
