@@ -1333,7 +1333,69 @@ const videos = list
   }
 }
 </style>
+<script>
+  const scheduleList = document.querySelector("#schedule-list");
 
+  async function loadSchedule() {
+    if (!scheduleList) return;
+
+    try {
+      const response = await fetch("/data/schedule.json");
+      if (!response.ok) throw new Error("Schedule data could not be loaded.");
+      const schedules = await response.json();
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const upcoming = schedules
+        .filter((item) => item.repeat || new Date(item.date + "T00:00:00") >= today)
+        .sort((a, b) => {
+          if (a.repeat || b.repeat) return Number(!!b.repeat) - Number(!!a.repeat);
+          return a.date.localeCompare(b.date);
+        });
+
+      scheduleList.innerHTML = "";
+
+      if (upcoming.length === 0) {
+        scheduleList.innerHTML =
+          '<p class="schedule-empty">現在、お知らせできる予定はありません。</p>';
+        return;
+      }
+
+      upcoming.forEach((item) => {
+        const card = document.createElement(item.url ? "a" : "div");
+        card.className = "schedule-card";
+        if (item.url) {
+          card.href = item.url;
+          card.target = "_blank";
+          card.rel = "noopener noreferrer";
+        }
+
+        const add = (parent, tag, className, text) => {
+          const el = document.createElement(tag);
+          el.className = className;
+          el.textContent = text || "";
+          parent.appendChild(el);
+          return el;
+        };
+
+        add(card, "div", "schedule-date", item.repeat || item.date.replaceAll("-", "."));
+        add(card, "span", "schedule-time", item.time);
+        const info = add(card, "div", "schedule-info", "");
+        add(info, "h3", "", item.title);
+        add(info, "p", "", item.description);
+
+        scheduleList.appendChild(card);
+      });
+    } catch (error) {
+      scheduleList.innerHTML =
+        '<p class="schedule-empty">スケジュールを読み込めませんでした。</p>';
+      console.error(error);
+    }
+  }
+
+  loadSchedule();
+</script>
 <script>
   const newsList = document.querySelector("#news-list");
 
