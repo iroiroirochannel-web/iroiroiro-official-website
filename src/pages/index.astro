@@ -1343,6 +1343,7 @@ const videos = list
       const response = await fetch("/data/schedule.json");
       if (!response.ok) throw new Error("Schedule data could not be loaded.");
       const schedules = await response.json();
+      console.log("読み込んだスケジュール：", schedules);
 
       const today = new Date();
       today.setHours(0, 0, 0, 0);
