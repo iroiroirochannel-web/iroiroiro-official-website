@@ -1,0 +1,174 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import news from "../../../public/data/news.json";
+
+export function getStaticPaths() {
+  return news.map((item) => ({
+    params: { slug: item.slug },
+    props: { article: item },
+  }));
+}
+
+const { article } = Astro.props;
+const paragraphs = article.body
+  ? article.body.split("\n").filter((line) => line.trim() !== "")
+  : [article.description || ""];
+---
+
+
+<BaseLayout
+  title={`${article.title} | 色々いろ OFFICIAL WEBSITE`}
+  description={article.description || article.title}
+>
+  <article class="article">
+    <div class="article-heading">
+      <div class="article-meta">
+        <time datetime={article.date}>{article.date.replaceAll("-", ".")}</time>
+        <span class="category">{article.category || "NEWS"}</span>
+      </div>
+
+      <h1>{article.title}</h1>
+      <p class="article-description">{article.description || ""}</p>
+    </div>
+
+    <div class="article-body">
+      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+
+    <div class="article-navigation">
+      <a href="/news/">← お知らせ一覧へ戻る</a>
+      <a href="/">TOPページへ戻る →</a>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #fffafd;
+    color: #493744;
+    font-family: sans-serif;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    background: #fff;
+    border-bottom: 1px solid #f0e3eb;
+  }
+
+  .site-logo {
+    color: #bd7194;
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-decoration: none;
+  }
+
+  .back-link {
+    color: #887985;
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+
+  .article {
+    max-width: 850px;
+    min-height: 70vh;
+    margin: 0 auto;
+    padding: 75px 25px;
+  }
+
+  .article-heading {
+    padding-bottom: 35px;
+    border-bottom: 1px solid #f0e3eb;
+  }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .article-meta time {
+    color: #9b8793;
+    font-size: 0.85rem;
+  }
+
+  .category {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #fff0f6;
+    color: #bd7194;
+    font-size: 0.68rem;
+    font-weight: bold;
+  }
+
+  h1 {
+    margin: 22px 0 12px;
+    font-size: 2rem;
+    line-height: 1.5;
+  }
+
+  .article-description {
+    color: #887985;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .article-body {
+    padding: 35px 0 50px;
+    color: #665560;
+    font-size: 1rem;
+    line-height: 2.1;
+    overflow-wrap: anywhere;
+  }
+
+  .article-body p {
+    margin: 0 0 1.5em;
+    white-space: pre-wrap;
+  }
+
+  .article-navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 25px;
+    border-top: 1px solid #f0e3eb;
+  }
+
+  .article-navigation a {
+    color: #bd7194;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  footer {
+    padding: 25px;
+    background: #fff;
+    color: #988995;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  @media (max-width: 700px) {
+    .article {
+      padding: 55px 20px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    .article-body {
+      font-size: 0.93rem;
+    }
+  }
+</style>

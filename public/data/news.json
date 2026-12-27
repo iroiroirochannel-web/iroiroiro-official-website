@@ -1,0 +1,24 @@
+
+[
+  {
+    "date": "2026-12-27",
+    "category": "ACTIVITY",
+    "title": "公式サイトを開設しました！",
+    "description": "色々いろの公式サイトができました！",
+    "slug": "website-open"
+  },
+  {
+    "date": "2026-12-20",
+    "category": "VIDEO",
+    "title": "新しい動画を公開しました！",
+    "description": "YouTubeに新しい動画を投稿しました。",
+    "slug": "new-video"
+  },
+  {
+    "date": "2026-10-01",
+    "category": "OTHER",
+    "title": "Vtuberスタイルにご掲載いただきました！",
+    "description": "10月号65ページ！",
+    "slug": "other"
+  }
+]
