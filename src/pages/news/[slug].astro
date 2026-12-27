@@ -36,7 +36,9 @@ const paragraphs = article.body
       {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
     </div>
 {article.url && (
-  <p><a href={article.url} target="_blank" rel="noopener noreferrer">関連リンクを開く →</a></p>
+  <p class="related-link">
+    <a href={article.url} target="_blank" rel="noopener noreferrer">関連リンクを開く →</a>
+  </p>
 )}
     <div class="article-navigation">
       <a href="/news/">← お知らせ一覧へ戻る</a>
@@ -172,5 +174,25 @@ const paragraphs = article.body
     .article-body {
       font-size: 0.93rem;
     }
+  }
+    /* 関連リンク */
+  .related-link {
+    text-align: center;
+    margin: 0 0 50px;
+  }
+
+  .related-link a {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 30px;
+    background: #d98bad;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .related-link a:hover {
+    background: #bd7194;
   }
 </style>
