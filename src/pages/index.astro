@@ -36,7 +36,7 @@ const videos = list
         <p class="hero-role">労務系VTuber / 元人事 / 社労士受験生</p>
 
         <div class="hero-message">
-          <p class="hero-greeting">おはゆ！人生いろいろ、色々いろです！</p>
+          <p class="hero-greeting">おはゆ！<br>人生いろいろ、色々いろです！</p>
           <p>
             普段は労務事務として働きながら、
             社会保険労務士を目指して勉強中！<br>
@@ -44,7 +44,7 @@ const videos = list
           <p>
             「人生の大半を費やす労働に寄り添い、<br>
             みんなの人生のお役に立ちたい！」<br>
-            そんな想いから、労務にまつわる情報発信を始めました。<br>
+            そんな想いから<br>労務にまつわる情報発信を始めました。<br>
           </p>
           <p>
             お仕事のことも、好きなことも。<br>
@@ -54,10 +54,10 @@ const videos = list
         </div>
 
         <div class="hero-credentials">
-          <span>第二種衛生管理者取得</span>
-          <span>社労士受験生</span>
-          <span>元人事部労務課</span>
-          <span>現役給与担当</span>
+          <span>#第二種衛生管理者取得</span>
+          <span>#社労士受験生</span>
+          <span>#元人事部労務課</span>
+          <span>#現役給与担当</span>
         </div>
 
         <a href="#profile" class="hero-link">MORE ABOUT ME →</a>
@@ -181,12 +181,12 @@ const videos = list
           <dd>労務系VTuber</dd>
         </div>
         <div>
-          <dt>IMAGE COLOR</dt>
-          <dd>ホワイト / ピンク / シアン</dd>
+          <dt>BIRTH DAY</dt>
+          <dd>2月19日</dd>
         </div>
         <div>
-          <dt>DESIGN</dt>
-          <dd>ふんわりミディアムヘア</dd>
+          <dt>DEBUT DAY</dt>
+          <dd>11月3日</dd>
         </div>
       </dl>
 
@@ -259,6 +259,24 @@ const videos = list
       ガイドラインを読む →
     </a>
   </div>
+</section>
+<section id="contact" class="section contact-section">
+  <p>CONTACT</p>
+  <h2>お問い合わせ</h2>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h3>💌 リスナーの皆さんへ</h3>
+      <p>感想・質問・リクエストなど、お気軽にどうぞ！</p>
+      <a href="https://marshmallow-qa.com/d42rnlq7fi2w8nq?t=P1xYv9&utm_medium=url_text&utm_source=promotion"
+         target="_blank" rel="noopener noreferrer">マシュマロを送る →</a>
+    </div>
+
+<div class="contact-card">
+  <h3>✉️ 企業・団体の皆さまへ</h3>
+  <p>お仕事のご依頼など、業務に関するお問い合わせはこちらからお願いいたします。</p>
+  <a href="/contact/">お問い合わせページへ →</a>
+</div>
 </section>
   </main>
 
@@ -1049,6 +1067,34 @@ const videos = list
     object-fit: contain;
   }
 }
+/* ===== CONTACT ===== */
+.contact-section { text-align: center; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+.contact-card {
+  padding: 32px 24px;
+  border: 1px solid #f0e3eb;
+  border-radius: 20px;
+  background: #fffafd;
+}
+.contact-card h3 { margin: 0 0 12px; color: #493744; font-size: 1.05rem; }
+.contact-card p { color: #887985; font-size: 0.85rem; line-height: 1.8; }
+.contact-card a {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 11px 24px;
+  border-radius: 30px;
+  background: #d98bad;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.contact-card .contact-address { margin: 12px 0 0; overflow-wrap: anywhere; }
 </style>
 
 <style is:global>
